@@ -16,7 +16,7 @@ import {
 import { STUDIO } from "@/data/studio";
 import { cn } from "@/lib/utils";
 
-const SCROLL_REVEAL_PX = 120;
+const SCROLL_REVEAL_PX = 12;
 
 export const Header = () => {
   const { pathname } = useLocation();
@@ -63,7 +63,7 @@ export const Header = () => {
       className={cn(
         "safe-top fixed inset-x-0 top-0 z-40 transition-colors duration-200",
         showElevatedBar
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          ? "border-b border-border bg-background/90 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       )}
     >

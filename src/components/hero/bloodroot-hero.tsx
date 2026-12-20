@@ -11,6 +11,7 @@ import {
   FLOWER_SHADOWS_NODE,
   FLOWER_STAMEN_NODES,
   MAIN_WORDMARK_NODES,
+  POINTER_ARROW_MASK_PATH,
   POINTER_ARROW_POINTS,
   POINTER_ROOT_MASK_PATH,
   POINTER_ROOT_PATH,
@@ -25,6 +26,8 @@ import { Button } from "@/components/ui/button";
 import { STUDIO } from "@/data/studio";
 
 gsap.registerPlugin(DrawSVGPlugin, ScrollTrigger);
+
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface PresentationStyle {
   readonly fill?: string;
@@ -212,6 +215,10 @@ const setupHeroAnimations = (
   section: HTMLElement,
   flowerGroup: SVGGElement | null
 ) => {
+  const heroSvg = section.querySelector<SVGSVGElement>(
+    "[data-hero-svg='true']"
+  );
+
   const stemMask = section.querySelector<SVGPathElement>(
     "[data-stem-mask='true']"
   );
@@ -225,8 +232,16 @@ const setupHeroAnimations = (
     "[data-pointer-mask='true']"
   );
 
-  const pointerArrow = section.querySelector<SVGPolygonElement>(
-    "[data-pointer-arrow='true']"
+  const pointerArrowMask = section.querySelector<SVGPathElement>(
+    "[data-pointer-arrow-mask='true']"
+  );
+
+  const rootsGroup = section.querySelector<SVGGElement>(
+    "[data-roots-group='true']"
+  );
+
+  const pointerGroup = section.querySelector<SVGGElement>(
+    "[data-pointer-group='true']"
   );
 
   const wordmark = section.querySelector<SVGGElement>(
@@ -263,29 +278,41 @@ const setupHeroAnimations = (
   }
 
   if (rootMasks.length > 0) {
-    gsap.set(rootMasks, { drawSVG: "0% 18%" });
+    gsap.set(rootMasks, { drawSVG: "0% 14%" });
   }
 
   if (pointerMask) {
-    gsap.set(pointerMask, { drawSVG: "0% 14%" });
+    gsap.set(pointerMask, { drawSVG: "0% 10%" });
   }
 
-  // 1. Entrance choreography: Lead wordmark -> T-stem rises -> Bloodroot blooms -> CTAs settle
+  if (pointerArrowMask) {
+    gsap.set(pointerArrowMask, { drawSVG: "0% 0%" });
+  }
+
+  // 1. Entrance choreography: Wordmark + soil anchor -> T-stem rises -> root collar settles -> flower blooms cleanly
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
   if (wordmark) {
-    intro.from(wordmark, { duration: 0.65, opacity: 0, y: 14 }, 0);
+    intro.from(wordmark, { duration: 0.6, opacity: 0, y: 12 }, 0);
   }
 
   if (heroMeta) {
-    intro.from(heroMeta, { duration: 0.5, opacity: 0, y: 8 }, 0.08);
+    intro.from(heroMeta, { duration: 0.48, opacity: 0, y: 8 }, 0.06);
   }
 
   if (soilMound) {
     intro.from(
       soilMound,
-      { duration: 0.48, opacity: 0, scaleX: 0.88, svgOrigin: "1620 1090" },
-      0.22
+      { duration: 0.45, opacity: 0, scaleX: 0.86, svgOrigin: "1620 1090" },
+      0.16
+    );
+  }
+
+  if (rootsGroup || pointerGroup) {
+    intro.from(
+      [rootsGroup, pointerGroup].filter(Boolean),
+      { duration: 0.42, ease: "power2.out", opacity: 0 },
+      0.38
     );
   }
 
@@ -293,22 +320,28 @@ const setupHeroAnimations = (
     intro.to(
       stemMask,
       { drawSVG: "0% 100%", duration: 0.72, ease: "power2.out" },
-      0.26
+      0.22
     );
   }
 
   if (flowerGroup) {
-    intro.from(
+    intro.fromTo(
       flowerGroup,
+      { opacity: 0 },
+      { duration: 0.24, ease: "power1.out", opacity: 1 },
+      0.58
+    );
+    intro.fromTo(
+      flowerGroup,
+      { rotate: -10, scale: 0.48, svgOrigin: "1568 753" },
       {
-        duration: 0.78,
+        duration: 0.82,
         ease: "power3.out",
-        opacity: 0,
-        rotate: -7,
-        scale: 0.88,
+        rotate: 0,
+        scale: 1,
         svgOrigin: "1568 753",
       },
-      0.62
+      0.58
     );
   }
 
@@ -319,43 +352,49 @@ const setupHeroAnimations = (
         drawSVG: "0% 100%",
         duration: 0.65,
         ease: "power2.out",
-        stagger: 0.04,
+        stagger: 0.035,
       },
-      0.72
+      0.64
     );
   }
 
   if (stamenGroup) {
     intro.from(
       stamenGroup,
-      { duration: 0.55, opacity: 0, scale: 0.9, svgOrigin: "1568 753" },
-      0.84
+      { duration: 0.5, opacity: 0, scale: 0.84, svgOrigin: "1568 753" },
+      0.7
     );
   }
 
   if (heroActions) {
-    intro.from(heroActions, { duration: 0.55, opacity: 0, y: 10 }, 0.36);
+    intro.from(heroActions, { duration: 0.55, opacity: 0, y: 10 }, 0.32);
   }
 
   // Subtle organic flower sway after initial bloom
   if (flowerGroup) {
     gsap.to(flowerGroup, {
-      delay: 1.6,
-      duration: 5.2,
+      delay: 1.65,
+      duration: 5.5,
       ease: "sine.inOut",
       repeat: -1,
-      rotate: 1.4,
+      rotate: 1.3,
       svgOrigin: "1568 753",
       yoyo: true,
     });
   }
 
-  // 2. Scroll-scrubbed root growth from the T down toward the Artists grid
+  // 2. Scroll-scrubbed root growth driven by SVG height (immune to iPad/iOS Safari address-bar resize)
+  const getScrollDistance = () => {
+    const svgHeight = heroSvg?.getBoundingClientRect().height ?? 720;
+    const isNarrow = window.innerWidth < 768;
+
+    return Math.round(svgHeight * (isNarrow ? 0.82 : 0.56));
+  };
+
   const scrollTl = gsap.timeline({
     scrollTrigger: {
-      end: () =>
-        `+=${Math.round(Math.min(Math.max(window.innerHeight * 0.36, 220), 340))}`,
-      scrub: 0.12,
+      end: () => `+=${getScrollDistance()}`,
+      scrub: 0.55,
       start: "top top",
       trigger: section,
     },
@@ -364,7 +403,7 @@ const setupHeroAnimations = (
   if (rootMasks.length > 0) {
     scrollTl.to(
       rootMasks,
-      { drawSVG: "0% 100%", duration: 0.68, ease: "none", stagger: 0.05 },
+      { drawSVG: "0% 100%", duration: 0.78, ease: "none", stagger: 0.04 },
       0
     );
   }
@@ -373,22 +412,15 @@ const setupHeroAnimations = (
     scrollTl.to(
       pointerMask,
       { drawSVG: "0% 100%", duration: 0.86, ease: "none" },
-      0.04
+      0.02
     );
   }
 
-  if (pointerArrow) {
-    scrollTl.fromTo(
-      pointerArrow,
-      { opacity: 0, scale: 0.72, svgOrigin: "1618 1902" },
-      {
-        duration: 0.16,
-        ease: "back.out(1.7)",
-        opacity: 1,
-        scale: 1,
-        svgOrigin: "1618 1902",
-      },
-      0.84
+  if (pointerArrowMask) {
+    scrollTl.to(
+      pointerArrowMask,
+      { drawSVG: "0% 100%", duration: 0.14, ease: "none" },
+      0.86
     );
   }
 };
@@ -470,10 +502,11 @@ export const BloodrootHero = () => {
           <span>By Appointment</span>
         </div>
 
-        <div className="relative w-full max-w-3xl lg:max-w-4xl">
+        <div className="hero-svg-stage relative w-full max-w-3xl lg:max-w-4xl">
           <svg
             aria-label="Bloodroot Tattoo Collective botanical wordmark with blooming bloodroot flower and growing roots"
             className="mx-auto block h-auto w-full select-none"
+            data-hero-svg="true"
             role="img"
             viewBox="365 548 1555 1428"
             xmlns="http://www.w3.org/2000/svg"
@@ -576,7 +609,7 @@ export const BloodrootHero = () => {
                   stroke="var(--color-mask-visible)"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={84}
+                  strokeWidth={74}
                 />
               </mask>
 
@@ -597,7 +630,7 @@ export const BloodrootHero = () => {
                     stroke="var(--color-mask-visible)"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={74}
+                    strokeWidth={root.maskWidth}
                   />
                 </mask>
               ))}
@@ -617,7 +650,25 @@ export const BloodrootHero = () => {
                   stroke="var(--color-mask-visible)"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={72}
+                  strokeWidth={28}
+                />
+              </mask>
+
+              <mask
+                height={1550}
+                id="vine-pointer-arrow-mask"
+                maskUnits="userSpaceOnUse"
+                width={1700}
+                x={300}
+                y={500}
+              >
+                <path
+                  d={POINTER_ARROW_MASK_PATH}
+                  data-pointer-arrow-mask="true"
+                  fill="none"
+                  stroke="var(--color-mask-visible)"
+                  strokeLinecap="butt"
+                  strokeWidth={78}
                 />
               </mask>
             </defs>
@@ -663,7 +714,7 @@ export const BloodrootHero = () => {
               </g>
             </g>
 
-            <g id="bloodroot-roots">
+            <g data-roots-group="true" id="bloodroot-roots">
               {ROOT_TENDRILS.map((root) => (
                 <path
                   d={root.d}
@@ -674,15 +725,19 @@ export const BloodrootHero = () => {
               ))}
             </g>
 
-            <g className="hidden md:block" id="bloodroot-pointer-root">
+            <g
+              className="hidden md:block"
+              data-pointer-group="true"
+              id="bloodroot-pointer-root"
+            >
               <path
                 d={POINTER_ROOT_PATH}
                 fill="var(--color-botanical-root)"
                 mask="url(#vine-pointer-mask)"
               />
               <polygon
-                data-pointer-arrow="true"
                 fill="var(--color-botanical-root)"
+                mask="url(#vine-pointer-arrow-mask)"
                 points={POINTER_ARROW_POINTS}
               />
             </g>
