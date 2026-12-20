@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- Background circle -->
-  <circle cx="16" cy="16" r="15" fill="#1a1a1a" stroke="#ff6b35" stroke-width="2"/>
-  
-  <!-- Tattoo needle/pen icon -->
-  <path d="M8 24 L24 8 M20 8 L24 8 L24 12" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  
-  <!-- Ink drops -->
-  <circle cx="12" cy="20" r="1.5" fill="#ff6b35"/>
-  <circle cx="14" cy="18" r="1" fill="#ff6b35"/>
-  
-  <!-- Studio initial "B" -->
-  <text x="16" y="20" font-family="serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#ff6b35">B</text>
-</svg> 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#111412" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#00a86b" stroke-width="2.5" stroke-opacity="0.7" />
+  <g transform="translate(32 30)">
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(45)" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(90)" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(135)" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(180)" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(225)" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(270)" />
+    <ellipse cx="0" cy="-12" rx="4.5" ry="10.5" fill="#fef1e6" transform="rotate(315)" />
+    <circle cx="0" cy="0" r="5" fill="#dd8b06" />
+  </g>
+  <path d="M32 41 C32 48 28 52 24 56 M32 41 C32 48 36 52 40 56" stroke="#754c24" stroke-width="2.5" stroke-linecap="round" />
+</svg>

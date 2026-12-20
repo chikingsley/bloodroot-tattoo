@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+autoInstallPeers: false
+strictPeerDependencies: true
+overrides:
+  "minimatch@>=7 <11.0.1": 11.0.4

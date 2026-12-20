@@ -132,6 +132,4 @@ bun lint     # Run ESLint
 
 ## 📍 Studio Information
 
-**Bloodroot Tattoo Studio**
-1315 Airport Blvd. Building 2
-Morgantown, WV 26505
+**Bloodroot Tattoo Studio** 1315 Airport Blvd. Building 2 Morgantown, WV 26505

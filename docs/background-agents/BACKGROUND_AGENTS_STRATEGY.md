@@ -8,74 +8,55 @@ Using [Cursor's background agents](https://docs.cursor.com/background-agent) to 
 
 ### Agent 1: Green Frames
 
-**Branch**: `feat/green-frames`
-**Task**: Add green borders to artist profile cards
-**Files**: `src/components/home/TeamSection.tsx`, possibly `src/index.css`
-**Prompt**:
+**Branch**: `feat/green-frames` **Task**: Add green borders to artist profile cards **Files**: `src/components/home/TeamSection.tsx`, possibly `src/index.css` **Prompt**:
 
 ```markdown
-Add a 3px green border (#00A86B) to each artist profile card in the TeamSection component. 
-The border should be rounded (border-radius: 8px) and consistent across all cards.
-Use TailwindCSS classes if possible, or add inline styles.
-Test that the cards look good on mobile, tablet, and desktop views.
+Add a 3px green border (#00A86B) to each artist profile card in the TeamSection component. The border should be rounded (border-radius: 8px) and consistent across all cards. Use TailwindCSS classes if possible, or add inline styles. Test that the cards look good on mobile, tablet, and desktop views.
 ```
 
 ### Agent 2: Remove Style Tags
 
-**Branch**: `feat/remove-style-tags`
-**Task**: Remove specialty/style description tags
-**Files**: `src/data/artists.ts`, `src/components/home/TeamSection.tsx`
-**Prompt**:
+**Branch**: `feat/remove-style-tags` **Task**: Remove specialty/style description tags **Files**: `src/data/artists.ts`, `src/components/home/TeamSection.tsx` **Prompt**:
 
 ```markdown
-Remove all style/specialty tags from the artist profiles.
-This includes "Illustrative", "Black & Grey", "Fine Line", "Neo Traditional", etc.
+Remove all style/specialty tags from the artist profiles. This includes "Illustrative", "Black & Grey", "Fine Line", "Neo Traditional", etc.
+
 1. Update src/data/artists.ts to remove or comment out the specialties array
 2. Update TeamSection.tsx to not render these tags
-3. Clean up any unused CSS classes
-Keep the code commented out rather than deleting it completely.
+3. Clean up any unused CSS classes Keep the code commented out rather than deleting it completely.
 ```
 
 ### Agent 3: First Names Only
 
-**Branch**: `feat/first-names-only`
-**Task**: Update artist names
-**Files**: `src/data/artists.ts`
-**Prompt**:
+**Branch**: `feat/first-names-only` **Task**: Update artist names **Files**: `src/data/artists.ts` **Prompt**:
 
 ```markdown
 Update all artist names to first names only:
+
 - "Kelechi Ejimofor" → "Kelechi"
 - "Alex Greene" → "Alex"
-- "Jameson Quinn" → "Jameson"
-Update this in src/data/artists.ts
-Ensure the changes reflect everywhere the names are displayed.
+- "Jameson Quinn" → "Jameson" Update this in src/data/artists.ts Ensure the changes reflect everywhere the names are displayed.
 ```
 
 ### Agent 4: Prepare Descriptions
 
-**Branch**: `feat/prepare-descriptions`
-**Task**: Prepare bio areas for new content
-**Files**: `src/data/artists.ts`, `src/components/home/TeamSection.tsx`
-**Prompt**:
+**Branch**: `feat/prepare-descriptions` **Task**: Prepare bio areas for new content **Files**: `src/data/artists.ts`, `src/components/home/TeamSection.tsx` **Prompt**:
 
 ```markdown
 Prepare the artist description/bio areas for new shorter content:
+
 1. Keep the existing bio text structure but add a TODO comment
 2. Ensure the styling and positioning remain the same
-3. Add placeholder text: "Bio coming soon..." if needed
-The client will provide new descriptions later, so just prepare the structure.
+3. Add placeholder text: "Bio coming soon..." if needed The client will provide new descriptions later, so just prepare the structure.
 ```
 
 ### Agent 5: Remove QR Code
 
-**Branch**: `feat/remove-qr-code`
-**Task**: Remove QR code from footer
-**Files**: `src/components/layout/Footer.tsx`
-**Prompt**:
+**Branch**: `feat/remove-qr-code` **Task**: Remove QR code from footer **Files**: `src/components/layout/Footer.tsx` **Prompt**:
 
 ```markdown
 Remove the QR code from the "Follow Us" section in the footer:
+
 1. Comment out the QR code component (don't delete)
 2. Keep the "Follow Us" heading and any social media links
 3. Adjust spacing/layout to look good without the QR code
@@ -110,13 +91,12 @@ Remove the QR code from the "Follow Us" section in the footer:
 ## 📝 Agent Instructions Template
 
 ```markdown
-You are working on the Bloodroot Tattoo website. 
+You are working on the Bloodroot Tattoo website.
 
-Your task: [SPECIFIC TASK]
-Branch: [BRANCH NAME]
-Files to modify: [FILE PATHS]
+Your task: [SPECIFIC TASK] Branch: [BRANCH NAME] Files to modify: [FILE PATHS]
 
 Important:
+
 1. Follow the UI Update Guidelines in .cursor/rules/ui-updates.mdc
 2. Test your changes with `bun dev`
 3. Check for TypeScript errors with `bun run tsc --noEmit`

@@ -1,152 +1,57 @@
-# Bloodroot Tattoo Studio Website
+# Bloodroot Tattoo Collective
 
-A modern, responsive website showcasing the talented artists and exceptional work at Bloodroot Tattoo Studio in Morgantown, WV.
+Website for **Bloodroot Tattoo Collective** in Morgantown, WV, built on Cloudflare Workers Static Assets, Vite, React 19, shadcn/ui (`base-nova`), Tailwind CSS v4, and GSAP (`DrawSVGPlugin` + `ScrollTrigger`).
 
-## 🎯 About
+- **Staging URL:** <https://bloodrootwv.peacockery.studio>
+- **Studio Address:** 1315 Airport Blvd, Building 2, Morgantown, WV 26505
+- **Consent Form:** [InkedIn Studio Consent Form](https://link.inkedin.tools/widget/form/i9sPtInFOwsmfuBzlDfl)
 
-Professional tattoo studio featuring three exceptional artists:
+## Resident Artists
 
-- **Alex Greene** (@greenewitchtattoo) - Neo-Traditional, Color Realism, Botanical
-- **Kelechi Ejimofor** (@kelech) - Illustrative, Black & Grey, Fine Line  
-- **Jameson Quinn** (@inkbyjameson) - American Traditional, Blackwork, Japanese Inspired
+- **Kelechi Ejimofor** ([@kelech](https://www.instagram.com/kelech/)) — `Kelechinks@gmail.com`
+- **Alex Greene** ([@greenewitchtattoo](https://www.instagram.com/greenewitchtattoo/)) — `GreeneWitchTattoo@gmail.com`
+- **Jameson Quinn** ([@inkbyjameson](https://www.instagram.com/inkbyjameson/)) — `InkByJameson@gmail.com` · [New Client Form](https://forms.gle/1NsvCjkU8yKuruf76)
 
-**Studio Location:** 1315 Airport Blvd. Building 2, Morgantown, WV 26505
+## Architecture
 
-## 🚀 Quick Start
+- **Runtime & Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`, `worker/index.ts`)
+- **Frontend:** React 19, TypeScript, Vite 8 (`@cloudflare/vite-plugin`), React Router DOM
+- **Design System:** Tailwind CSS v4 (OKLCH dark botanical palette), shadcn/ui (`base-nova` / `@base-ui/react`), Fraunces + Geist variable fonts
+- **Motion:** GSAP (`DrawSVGPlugin` + `ScrollTrigger`) driving the botanical bloodroot `T` stem bloom, scroll-growing root tendrils, and artist canopy bridge, with full `prefers-reduced-motion` support
+- **Quality Gates:** Ultracite (`oxlint` + `oxfmt` with `core`, `react`, `vitest`, `anti-slop`, and `shadcn` presets), TypeScript `tsc -b`, and Vitest (React + Cloudflare Workers pool)
 
-```bash
-# Install dependencies
-bun install
-
-# Start development server
-bun dev
-
-# Build for production
-bun build
-
-# Preview production build
-bun preview
-```
-
-## 🏗️ Tech Stack
-
-- **Framework**: React 19 + TypeScript
-- **Build Tool**: Vite 6.3.1 (fast, modern bundling)
-- **Package Manager**: Bun (faster than npm/yarn)
-- **Styling**: TailwindCSS 4.1.5 + Radix UI
-- **Animations**: GSAP 3.13.0
-- **Routing**: React Router DOM 7.5.3
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 src/
-├── components/           # Reusable UI components
-│   ├── artists/         # Artist-specific components
-│   ├── home/           # Homepage components
-│   ├── layout/         # Layout components
-│   └── ui/             # Generic UI components
-├── context/            # React context providers
-├── data/               # Static data (artist info, portfolios)
-├── hooks/              # Custom React hooks
-├── pages/              # Route components
-└── lib/                # Utility functions
+├── components/
+│   ├── artists/      # ArtistCard, ArtistGallery (Tabs + accessible lightbox)
+│   ├── hero/         # BloodrootHero + Illustrator vine/root vector geometry
+│   ├── home/         # RootBridge, ArtistGrid, BookingSection
+│   ├── icons/        # Studio icons
+│   ├── layout/       # Header (+ mobile Sheet), Footer, Layout, ScrollToTop
+│   ├── logo/         # BloodrootWordmark
+│   └── ui/           # Official shadcn/ui base-nova primitives
+├── data/             # Single source of truth for studio & artist metadata/media
+├── pages/            # HomePage, ArtistPage, NotFoundPage
+└── app.tsx           # Client router
+
+worker/
+├── index.ts          # Cloudflare Worker (/api/health + SPA asset fallback)
+└── index.test.ts     # Workers runtime test
 
 public/
-├── greenewitchtattoo-alex/  # Alex's portfolio media
-├── jameson-photos/          # Jameson's portfolio media
-└── profile-photos/          # Artist profile images
+├── artists/{kelechi,alex,jameson}/  # Normalized profiles and portfolio photos/videos
+├── favicon.svg
+└── og-image.png
 ```
 
-## ✨ Features
-
-- 🎨 **Artist Portfolios**: Individual galleries with photos and videos
-- 📱 **Responsive Design**: Optimized for all devices
-- ⚡ **Fast Performance**: Vite HMR + modern React patterns
-- 🔍 **SEO Optimized**: Meta tags, structured data, accessibility
-- 🎬 **Media Support**: Image galleries with video integration
-- 🎯 **Smooth Animations**: GSAP-powered transitions
-
-## 📚 Documentation
-
-- **[Project Overview](docs/PROJECT_OVERVIEW.md)** - Architecture & features overview
-- **[Technical Setup](docs/TECHNICAL_SETUP.md)** - Configuration & development guide
-- **[TODO List](docs/TODO.md)** - Current tasks & project management
-
-## 🔧 Development
-
-### Scripts
+## Development
 
 ```bash
-bun dev          # Development server (localhost:3000)
-bun build        # Production build
-bun preview      # Preview production build
-bun lint         # Run ESLint
+pnpm install        # Install dependencies
+pnpm dev            # Local Vite + Cloudflare Workers dev server
+pnpm fix            # Format & auto-fix with Ultracite
+pnpm check          # Full gate: lint, cf:types, typecheck, tests, build, deploy dry-run
+pnpm deploy         # Build and deploy Worker to bloodrootwv.peacockery.studio
 ```
-
-### Key Development Features
-
-- **Hot Module Replacement (HMR)**: Instant updates
-- **TypeScript**: Full type safety
-- **ESLint**: Code quality enforcement
-- **Path Aliases**: Clean imports with `@/` prefix
-
-## 🚀 Deployment
-
-### Recommended Platforms
-
-- **Vercel**: Zero-config deployment with analytics
-- **Netlify**: Form handling and edge functions
-- **GitHub Pages**: Free hosting option
-
-### Build Output
-
-Optimized static files ready for any hosting platform:
-
-- Code splitting for optimal loading
-- Asset optimization for images/videos
-- SEO meta tags and structured data
-
-## 📊 Performance
-
-- **Bundle Size**: Optimized with manual chunks
-- **Image Loading**: Direct public folder access
-- **Animations**: Hardware-accelerated with GSAP
-- **Core Web Vitals**: Optimized for excellent scores
-
-## 🎨 Design System
-
-### Colors
-
-- Primary: Tattoo ink black (`#1a1a1a`)
-- Accent: Vibrant orange (`#ff6b35`)
-- Text: High contrast for accessibility
-
-### Typography
-
-- Clean, modern sans-serif
-- Optimized readability across devices
-- Proper heading hierarchy
-
-## 🤝 Contributing
-
-1. Follow the existing code style
-2. Add TypeScript types for all new code
-3. Update documentation for significant changes
-4. Test across different browsers and devices
-
-## 📞 Contact
-
-**Bloodroot Tattoo Studio**  
-1315 Airport Blvd. Building 2  
-Morgantown, WV 26505
-
-Follow our artists:
-
-- Alex: [@greenewitchtattoo](https://instagram.com/greenewitchtattoo)
-- Kelechi: [@kelech](https://instagram.com/kelech)
-- Jameson: [@inkbyjameson](https://instagram.com/inkbyjameson)
-
----
-
-Built with ❤️ using modern web technologies for exceptional user experience.

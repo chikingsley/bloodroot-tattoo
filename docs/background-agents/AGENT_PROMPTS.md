@@ -7,9 +7,7 @@ Copy and paste these prompts when creating each background agent:
 ```markdown
 You are working on the Bloodroot Tattoo website, a React/TypeScript project using Vite and TailwindCSS.
 
-Your task: Add green borders to all artist profile cards
-Branch: Create and work on feat/green-frames
-Files to modify: src/components/home/TeamSection.tsx
+Your task: Add green borders to all artist profile cards Branch: Create and work on feat/green-frames Files to modify: src/components/home/TeamSection.tsx
 
 Specific requirements:
 
@@ -33,9 +31,7 @@ Make a single commit with message: "feat(ui): add green frames to artist profile
 ```markdown
 You are working on the Bloodroot Tattoo website, a React/TypeScript project.
 
-Your task: Remove all style/specialty description tags from artist profiles
-Branch: Create and work on feat/remove-style-tags
-Files to modify: src/data/artists.ts and src/components/home/TeamSection.tsx
+Your task: Remove all style/specialty description tags from artist profiles Branch: Create and work on feat/remove-style-tags Files to modify: src/data/artists.ts and src/components/home/TeamSection.tsx
 
 Requirements:
 
@@ -60,9 +56,7 @@ Commit with message: "fix(content): remove style description tags from artist pr
 ```markdown
 You are working on the Bloodroot Tattoo website, a React/TypeScript project.
 
-Your task: Update all artist names to first names only
-Branch: Create and work on feat/first-names-only
-Files to modify: src/data/artists.ts
+Your task: Update all artist names to first names only Branch: Create and work on feat/first-names-only Files to modify: src/data/artists.ts
 
 Make these specific changes:
 
@@ -84,9 +78,7 @@ Commit with message: "refactor(data): update artist names to first names only"
 ```markdown
 You are working on the Bloodroot Tattoo website, a React/TypeScript project.
 
-Your task: Prepare artist bio/description areas for new content
-Branch: Create and work on feat/prepare-descriptions
-Files to modify: src/data/artists.ts
+Your task: Prepare artist bio/description areas for new content Branch: Create and work on feat/prepare-descriptions Files to modify: src/data/artists.ts
 
 Requirements:
 
@@ -109,9 +101,7 @@ Commit with message: "refactor(content): prepare artist descriptions for new con
 ```markdown
 You are working on the Bloodroot Tattoo website, a React/TypeScript project.
 
-Your task: Remove the QR code from the footer's "Follow Us" section
-Branch: Create and work on feat/remove-qr-code
-Files to modify: src/components/layout/Footer.tsx
+Your task: Remove the QR code from the footer's "Follow Us" section Branch: Create and work on feat/remove-qr-code Files to modify: src/components/layout/Footer.tsx
 
 Requirements:
 
