@@ -30,7 +30,8 @@ interface GalleryTileProps {
 }
 
 const GalleryTile = ({ item, onSelect }: GalleryTileProps) => {
-  const [loaded, setLoaded] = useState(item.type === "video");
+  const [loaded, setLoaded] = useState(false);
+  const previewSrc = item.type === "video" ? (item.poster ?? "") : item.src;
 
   return (
     <button
@@ -39,27 +40,27 @@ const GalleryTile = ({ item, onSelect }: GalleryTileProps) => {
       onClick={onSelect}
       type="button"
     >
-      {!loaded && item.type === "image" ? (
-        <Skeleton className="absolute inset-0 size-full" />
-      ) : null}
+      {loaded ? null : <Skeleton className="absolute inset-0 size-full" />}
 
       {item.type === "video" ? (
         <div className="relative flex size-full items-center justify-center bg-background">
-          <video
-            className="size-full object-cover"
-            muted
-            playsInline
-            preload="metadata"
-          >
-            <source src={item.src} type="video/mp4" />
-            <track
-              kind="captions"
-              label="Visual tattoo process reel"
-              srcLang="en"
+          {previewSrc === "" ? null : (
+            <img
+              alt={item.alt}
+              className={cn(
+                "artist-card-media size-full object-cover transition-opacity duration-200",
+                loaded ? "opacity-100" : "opacity-0"
+              )}
+              decoding="async"
+              loading="lazy"
+              onLoad={() => {
+                setLoaded(true);
+              }}
+              src={previewSrc}
             />
-          </video>
-          <div className="absolute inset-0 flex items-center justify-center bg-background/35 transition-colors group-hover:bg-background/20">
-            <span className="flex size-12 items-center justify-center rounded-full border border-primary/60 bg-background/80 text-primary shadow-md backdrop-blur-xs">
+          )}
+          <div className="absolute inset-0 flex items-center justify-center bg-background/25 transition-colors group-hover:bg-background/10">
+            <span className="flex size-12 items-center justify-center rounded-full border border-primary/70 bg-background/80 text-primary shadow-md backdrop-blur-xs">
               <Play className="size-5 fill-current pl-0.5" />
             </span>
           </div>
@@ -248,7 +249,11 @@ export const ArtistGallery = ({ artistName, items }: ArtistGalleryProps) => {
                   className="max-h-[70svh] w-full object-contain"
                   controls
                   key={activeItem.src}
+                  loop
+                  muted
                   playsInline
+                  poster={activeItem.poster}
+                  preload="auto"
                 >
                   <source src={activeItem.src} type="video/mp4" />
                   <track

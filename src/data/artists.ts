@@ -1,6 +1,7 @@
 export interface PortfolioItem {
   readonly id: string;
   readonly src: string;
+  readonly poster?: string;
   readonly type: "image" | "video";
   readonly alt: string;
 }
@@ -41,6 +42,7 @@ const buildPortfolio = (
     items.push({
       alt: `${artistName} tattoo process reel ${i}`,
       id: `${slug}-video-${padded}`,
+      poster: `/artists/${slug}/portfolio/video-${padded}-poster.webp`,
       src: `/artists/${slug}/portfolio/video-${padded}.mp4`,
       type: "video",
     });

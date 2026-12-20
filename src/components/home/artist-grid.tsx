@@ -3,7 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 
 import { ArtistCard } from "@/components/artists/artist-card";
-import { RootBridge } from "@/components/home/root-bridge";
 import { ARTISTS } from "@/data/artists";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -53,11 +52,11 @@ export const ArtistGrid = () => {
   return (
     <section
       aria-labelledby="artists-heading"
-      className="relative scroll-mt-20 pt-6 pb-20 sm:pt-10 sm:pb-28"
+      className="relative scroll-mt-20 pt-4 pb-20 sm:pt-6 sm:pb-28"
       id="artists-section"
       ref={sectionRef}
     >
-      <div className="mx-auto flex max-w-6xl flex-col px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="text-xs font-medium tracking-widest text-primary uppercase">
             The Collective
@@ -72,10 +71,6 @@ export const ArtistGrid = () => {
             Explore portfolios and reach out directly to your artist to start a
             custom piece.
           </p>
-        </div>
-
-        <div className="mt-4 mb-2 sm:mt-6 sm:mb-3">
-          <RootBridge />
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">

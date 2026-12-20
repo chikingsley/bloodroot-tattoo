@@ -17,7 +17,7 @@ Website for **Bloodroot Tattoo Collective** in Morgantown, WV, built on Cloudfla
 - **Runtime & Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`, `worker/index.ts`)
 - **Frontend:** React 19, TypeScript, Vite 8 (`@cloudflare/vite-plugin`), React Router DOM
 - **Design System:** Tailwind CSS v4 (OKLCH dark botanical palette), shadcn/ui (`base-nova` / `@base-ui/react`), Fraunces + Geist variable fonts
-- **Motion:** GSAP (`DrawSVGPlugin` + `ScrollTrigger`) driving the botanical bloodroot `T` stem bloom, scroll-growing root tendrils, and artist canopy bridge, with full `prefers-reduced-motion` support
+- **Motion:** GSAP (`DrawSVGPlugin` + `ScrollTrigger`) driving the botanical bloodroot `T` stem bloom and scroll-growing root tendrils, with full `prefers-reduced-motion` support
 - **Quality Gates:** Ultracite (`oxlint` + `oxfmt` with `core`, `react`, `vitest`, `anti-slop`, and `shadcn` presets), TypeScript `tsc -b`, and Vitest (React + Cloudflare Workers pool)
 
 ## Project Structure
@@ -27,7 +27,7 @@ src/
 ├── components/
 │   ├── artists/      # ArtistCard, ArtistGallery (Tabs + accessible lightbox)
 │   ├── hero/         # BloodrootHero + Illustrator vine/root vector geometry
-│   ├── home/         # RootBridge, ArtistGrid, BookingSection
+│   ├── home/         # ArtistGrid, BookingSection
 │   ├── icons/        # Studio icons
 │   ├── layout/       # Header (+ mobile Sheet), Footer, Layout, ScrollToTop
 │   ├── logo/         # BloodrootWordmark

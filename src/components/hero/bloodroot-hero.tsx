@@ -263,19 +263,11 @@ const setupHeroAnimations = (
   }
 
   if (rootMasks.length > 0) {
-    gsap.set(rootMasks, { drawSVG: "0% 14%" });
+    gsap.set(rootMasks, { drawSVG: "0% 18%" });
   }
 
   if (pointerMask) {
-    gsap.set(pointerMask, { drawSVG: "0% 8%" });
-  }
-
-  if (pointerArrow) {
-    gsap.set(pointerArrow, {
-      opacity: 0,
-      scale: 0.72,
-      svgOrigin: "1618 1902",
-    });
+    gsap.set(pointerMask, { drawSVG: "0% 14%" });
   }
 
   // 1. Entrance choreography: Lead wordmark -> T-stem rises -> Bloodroot blooms -> CTAs settle
@@ -361,8 +353,9 @@ const setupHeroAnimations = (
   // 2. Scroll-scrubbed root growth from the T down toward the Artists grid
   const scrollTl = gsap.timeline({
     scrollTrigger: {
-      end: "bottom 58%",
-      scrub: 0.65,
+      end: () =>
+        `+=${Math.round(Math.min(Math.max(window.innerHeight * 0.36, 220), 340))}`,
+      scrub: 0.12,
       start: "top top",
       trigger: section,
     },
@@ -371,7 +364,7 @@ const setupHeroAnimations = (
   if (rootMasks.length > 0) {
     scrollTl.to(
       rootMasks,
-      { drawSVG: "0% 100%", duration: 0.85, ease: "none", stagger: 0.08 },
+      { drawSVG: "0% 100%", duration: 0.68, ease: "none", stagger: 0.05 },
       0
     );
   }
@@ -379,16 +372,23 @@ const setupHeroAnimations = (
   if (pointerMask) {
     scrollTl.to(
       pointerMask,
-      { drawSVG: "0% 100%", duration: 1, ease: "none" },
-      0.06
+      { drawSVG: "0% 100%", duration: 0.86, ease: "none" },
+      0.04
     );
   }
 
   if (pointerArrow) {
-    scrollTl.to(
+    scrollTl.fromTo(
       pointerArrow,
-      { duration: 0.14, ease: "back.out(1.7)", opacity: 1, scale: 1 },
-      0.96
+      { opacity: 0, scale: 0.72, svgOrigin: "1618 1902" },
+      {
+        duration: 0.16,
+        ease: "back.out(1.7)",
+        opacity: 1,
+        scale: 1,
+        svgOrigin: "1618 1902",
+      },
+      0.84
     );
   }
 };
@@ -449,7 +449,7 @@ export const BloodrootHero = () => {
   return (
     <section
       aria-label="Bloodroot Tattoo Collective hero"
-      className="relative isolate flex flex-col justify-between overflow-x-clip px-4 pt-20 pb-10 sm:px-6 sm:pt-24 md:min-h-svh md:pb-8 lg:px-8"
+      className="relative isolate flex flex-col justify-between overflow-x-clip px-4 pt-20 pb-4 sm:px-6 sm:pt-24 sm:pb-6 lg:px-8"
       ref={sectionRef}
     >
       <div
@@ -470,12 +470,12 @@ export const BloodrootHero = () => {
           <span>By Appointment</span>
         </div>
 
-        <div className="relative w-full max-w-4xl">
+        <div className="relative w-full max-w-3xl lg:max-w-4xl">
           <svg
             aria-label="Bloodroot Tattoo Collective botanical wordmark with blooming bloodroot flower and growing roots"
             className="mx-auto block h-auto w-full select-none"
             role="img"
-            viewBox="365 548 1555 1445"
+            viewBox="365 548 1555 1428"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
@@ -674,7 +674,7 @@ export const BloodrootHero = () => {
               ))}
             </g>
 
-            <g id="bloodroot-pointer-root">
+            <g className="hidden md:block" id="bloodroot-pointer-root">
               <path
                 d={POINTER_ROOT_PATH}
                 fill="var(--color-botanical-root)"
@@ -689,7 +689,7 @@ export const BloodrootHero = () => {
           </svg>
 
           <div
-            className="relative z-10 -mt-36 flex flex-col items-center gap-4 text-center sm:-mt-56 md:absolute md:top-1/2 md:left-0 md:mt-0 md:max-w-md md:-translate-y-6 md:items-start md:pl-2 md:text-left"
+            className="relative z-10 -mt-36 flex flex-col items-center gap-4 text-center sm:-mt-56 md:absolute md:top-1/2 md:left-0 md:mt-0 md:max-w-sm md:-translate-y-6 md:items-start md:pl-2 md:text-left lg:max-w-md"
             data-hero-actions="true"
           >
             <h1 className="sr-only">
