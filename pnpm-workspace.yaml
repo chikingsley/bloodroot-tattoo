@@ -1,8 +1,20 @@
 allowBuilds:
   esbuild: true
-  sharp: true
   workerd: true
 autoInstallPeers: false
+# Keep the default release age for future updates. These versions shipped on December 21, 2026.
+minimumReleaseAgeExclude:
+  - "@cloudflare/build-output-utils@1.0.5"
+  - "@cloudflare/config@1.3.1"
+  - "@cloudflare/runtime-types@1.0.8"
+  - "@cloudflare/vite-plugin@2.2.2"
+  - "@cloudflare/vitest-plugin@1.13.2"
+  - "@oxfmt/binding-*@0.84.0"
+  - "@oxlint/binding-*@1.99.0"
+  - cf@1.3.0
+  - miniflare@5.20261217.1
+  - oxfmt@0.84.0
+  - oxlint@1.99.0
+  - vite@8.4.5
+minimumReleaseAgeExcludePrune: true
 strictPeerDependencies: true
-overrides:
-  "minimatch@>=7 <11.0.1": 11.0.4

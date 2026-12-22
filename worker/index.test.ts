@@ -9,8 +9,25 @@ describe("Worker API", () => {
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toStrictEqual({
-      environment: "production",
+      environment: "test",
       status: "ok",
     });
   });
+
+  it.each(["/api", "/api/", "/api/unknown"])(
+    "returns a JSON 404 for %s",
+    async (path) => {
+      const response = await exports.default.fetch(
+        `https://example.test${path}`
+      );
+
+      expect(response.status).toBe(404);
+      expect(response.headers.get("Content-Type")).toContain(
+        "application/json"
+      );
+      await expect(response.json()).resolves.toStrictEqual({
+        error: "Unknown API route",
+      });
+    }
+  );
 });

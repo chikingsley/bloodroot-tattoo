@@ -12,7 +12,9 @@ dist
 dist-ssr
 *.local
 .wrangler/
-worker-configuration.d.ts.tmp
+.cloudflare/
+.dev.vars*
+.env*
 
 # Editor directories and files
 .vscode/*

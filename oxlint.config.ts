@@ -6,12 +6,22 @@ import shadcn from "ultracite/oxlint/shadcn";
 import vitest from "ultracite/oxlint/vitest";
 
 export default defineConfig({
-  extends: [core, react, vitest, antiSlop, shadcn],
+  env: core.env,
+  extends: [core, react, vitest, shadcn, antiSlop],
   ignorePatterns: [
     ...(core.ignorePatterns ?? []),
+    ".cloudflare/**",
     ".wrangler/**",
-    "worker-configuration.d.ts",
   ],
-  jsPlugins: [...antiSlop.jsPlugins, ...shadcn.jsPlugins],
+  jsPlugins: [...shadcn.jsPlugins, ...antiSlop.jsPlugins],
   options: { typeAware: true },
+  // Keep shadcn's generated declarations and locally formatted arrow components.
+  overrides: [
+    {
+      files: ["src/components/ui/**/*.tsx"],
+      rules: {
+        "func-style": ["error", "declaration", { allowArrowFunctions: true }],
+      },
+    },
+  ],
 });

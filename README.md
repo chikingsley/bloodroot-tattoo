@@ -14,9 +14,9 @@ Website for **Bloodroot Tattoo Collective** in Morgantown, WV, built on Cloudfla
 
 ## Architecture
 
-- **Runtime & Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`, `worker/index.ts`)
+- **Runtime & Hosting:** Cloudflare Workers Static Assets (`cloudflare.config.ts`, `worker/index.ts`)
 - **Frontend:** React 19, TypeScript, Vite 8 (`@cloudflare/vite-plugin`), React Router DOM
-- **Design System:** Tailwind CSS v4 (OKLCH dark botanical palette), shadcn/ui (`base-nova` / `@base-ui/react`), Fraunces + Geist variable fonts
+- **Design System:** Tailwind CSS v4 (OKLCH dark botanical palette), shadcn/ui (`base-nova`, `@base-ui/react`, `cn`), Fraunces + Geist variable fonts
 - **Motion:** GSAP (`DrawSVGPlugin` + `ScrollTrigger`) driving the botanical bloodroot `T` stem bloom and scroll-growing root tendrils, with full `prefers-reduced-motion` support
 - **Quality Gates:** Ultracite (`oxlint` + `oxfmt` with `core`, `react`, `vitest`, `anti-slop`, and `shadcn` presets), TypeScript `tsc -b`, and Vitest (React + Cloudflare Workers pool)
 
@@ -37,7 +37,7 @@ src/
 └── app.tsx           # Client router
 
 worker/
-├── index.ts          # Cloudflare Worker (/api/health + SPA asset fallback)
+├── index.ts          # Cloudflare Worker (health, JSON API errors and SPA asset fallback)
 └── index.test.ts     # Workers runtime test
 
 public/
@@ -49,9 +49,9 @@ public/
 ## Development
 
 ```bash
-pnpm install        # Install dependencies
+pnpm install --frozen-lockfile # Install dependencies
 pnpm dev            # Local Vite + Cloudflare Workers dev server
 pnpm fix            # Format & auto-fix with Ultracite
-pnpm check          # Full gate: lint, cf:types, typecheck, tests, build, deploy dry-run
-pnpm deploy         # Build and deploy Worker to bloodrootwv.peacockery.studio
+pnpm check          # Generate types, run TypeScript, lint and tests, build and validate with cf
+pnpm run deploy     # Build and deploy Worker to bloodrootwv.peacockery.studio
 ```

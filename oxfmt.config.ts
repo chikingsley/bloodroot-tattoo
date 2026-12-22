@@ -5,8 +5,8 @@ export default defineConfig({
   ...ultracite,
   ignorePatterns: [
     ...(ultracite.ignorePatterns ?? []),
+    ".cloudflare/**",
     ".wrangler/**",
-    "worker-configuration.d.ts",
   ],
   sortTailwindcss: {
     ...ultracite.sortTailwindcss,
