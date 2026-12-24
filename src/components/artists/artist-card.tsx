@@ -1,6 +1,7 @@
-import { ArrowRight, ExternalLink, Mail } from "lucide-react";
+import { ArrowRight, Globe, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { NewClientForm } from "@/components/artists/new-client-form";
 import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,15 +18,15 @@ interface ArtistCardProps {
 }
 
 export const ArtistCard = ({ artist }: ArtistCardProps) => (
-  <Card className="group h-full" data-artist-card="true" variant="framed">
+  <Card className="group h-full" variant="framed">
     <Link
-      aria-label={`View ${artist.name}'s tattoo portfolio`}
+      aria-label={`View ${artist.name}'s profile`}
       className="relative block aspect-square w-full overflow-hidden bg-muted"
       to={`/artist/${artist.slug}`}
     >
       <img
         alt={`Portrait of tattoo artist ${artist.name}`}
-        className="artist-card-media size-full object-cover"
+        className="artist-card-media size-full object-cover object-[50%_25%]"
         decoding="async"
         loading="lazy"
         src={artist.profileImage}
@@ -53,7 +54,7 @@ export const ArtistCard = ({ artist }: ArtistCardProps) => (
           {artist.bio}
         </p>
 
-        <div className="mt-auto flex flex-col gap-1.5 pt-2 text-xs text-muted-foreground">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2 text-xs text-muted-foreground">
           <a
             className="inline-flex w-fit items-center gap-1.5 text-foreground/90 transition-colors hover:text-primary"
             href={artist.instagramUrl}
@@ -63,55 +64,45 @@ export const ArtistCard = ({ artist }: ArtistCardProps) => (
             <InstagramIcon className="size-3.5 shrink-0 text-primary" />
             <span>{artist.instagramHandle}</span>
           </a>
+          {artist.website === undefined ? null : (
+            <a
+              className="inline-flex items-center gap-1.5 text-foreground/90 transition-colors hover:text-primary"
+              href={`https://${artist.website}/`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Globe className="size-3.5 shrink-0 text-primary" />
+              <span>{artist.website}</span>
+            </a>
+          )}
           <a
-            className="inline-flex min-w-0 items-center gap-1.5 truncate text-foreground/90 transition-colors hover:text-primary"
+            className="inline-flex w-full items-center gap-1.5 text-foreground/90 transition-colors hover:text-primary"
             href={`mailto:${artist.email}`}
           >
             <Mail className="size-3.5 shrink-0 text-primary" />
             <span className="truncate">{artist.email}</span>
           </a>
         </div>
+        <NewClientForm artist={artist} compact />
       </div>
     </CardContent>
 
     <CardFooter>
-      <div className="flex w-full flex-col gap-2.5">
-        <Button
-          className="w-full"
-          nativeButton={false}
-          render={
-            <Link
-              aria-label={`View ${artist.name}'s Portfolio`}
-              to={`/artist/${artist.slug}`}
-            />
-          }
-          size="lg"
-          variant="default"
-        >
-          <span>View Portfolio</span>
-          <ArrowRight data-icon="inline-end" />
-        </Button>
-
-        {artist.bookingFormUrl === undefined ? null : (
-          <Button
-            className="w-full"
-            nativeButton={false}
-            render={
-              <a
-                aria-label={`${artist.name}'s ${artist.bookingFormLabel ?? "New Client Form"}`}
-                href={artist.bookingFormUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              />
-            }
-            size="default"
-            variant="outline"
-          >
-            <span>{artist.bookingFormLabel ?? "New Client Form"}</span>
-            <ExternalLink data-icon="inline-end" />
-          </Button>
-        )}
-      </div>
+      <Button
+        className="w-full"
+        nativeButton={false}
+        render={
+          <Link
+            aria-label={`View ${artist.name}'s portfolio`}
+            to={`/artist/${artist.slug}`}
+          />
+        }
+        size="lg"
+        variant="default"
+      >
+        <span>View Portfolio</span>
+        <ArrowRight data-icon="inline-end" />
+      </Button>
     </CardFooter>
   </Card>
 );

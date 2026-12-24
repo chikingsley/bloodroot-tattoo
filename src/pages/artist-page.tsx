@@ -1,7 +1,8 @@
-import { ArrowLeft, ExternalLink, FileCheck2, Mail } from "lucide-react";
+import { ArrowLeft, FileCheck2, Globe, Mail } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 import { ArtistGallery } from "@/components/artists/artist-gallery";
+import { NewClientForm } from "@/components/artists/new-client-form";
 import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -16,6 +17,8 @@ export const ArtistPage = () => {
   if (!artist) {
     return <NotFoundPage />;
   }
+
+  const emailPrimary = artist.emailBooking !== undefined;
 
   return (
     <div className="pt-20">
@@ -44,7 +47,7 @@ export const ArtistPage = () => {
             <div className="size-40 shrink-0 overflow-hidden rounded-full border-2 border-primary/75 bg-muted shadow-lg ring-4 ring-primary/15 sm:size-52">
               <img
                 alt={`Portrait of tattoo artist ${artist.name}`}
-                className="size-full object-cover"
+                className="size-full object-cover object-[50%_25%]"
                 src={artist.profileImage}
               />
             </div>
@@ -52,6 +55,9 @@ export const ArtistPage = () => {
             <div className="flex flex-1 flex-col items-center gap-4 md:items-start">
               <p className="text-xs font-medium tracking-widest text-primary uppercase">
                 Resident Artist &bull; {STUDIO.cityState}
+                {artist.pronouns === undefined ? null : (
+                  <span> &bull; {artist.pronouns}</span>
+                )}
               </p>
               <h1 className="font-heading text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
                 {artist.name}
@@ -61,11 +67,32 @@ export const ArtistPage = () => {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2 md:justify-start">
+                {emailPrimary ? (
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a
+                        aria-label={`Email ${artist.name}`}
+                        href={`mailto:${artist.email}`}
+                      />
+                    }
+                    radius="pill"
+                    size="lg"
+                  >
+                    <Mail data-icon="inline-start" />
+                    <span>{artist.email}</span>
+                  </Button>
+                ) : null}
+
                 <Button
                   nativeButton={false}
                   render={
                     <a
-                      aria-label={`Book with ${artist.name} on Instagram`}
+                      aria-label={
+                        emailPrimary
+                          ? `${artist.name} on Instagram`
+                          : `Book with ${artist.name} on Instagram`
+                      }
                       href={artist.instagramUrl}
                       rel="noopener noreferrer"
                       target="_blank"
@@ -73,61 +100,88 @@ export const ArtistPage = () => {
                   }
                   radius="pill"
                   size="lg"
+                  variant={emailPrimary ? "outline" : "default"}
                 >
                   <InstagramIcon data-icon="inline-start" />
-                  <span>Book on Instagram</span>
+                  <span>
+                    {emailPrimary
+                      ? artist.instagramHandle
+                      : "Book on Instagram"}
+                  </span>
                 </Button>
 
-                {artist.bookingFormUrl === undefined ? null : (
+                {artist.website === undefined ? null : (
                   <Button
                     nativeButton={false}
                     render={
                       <a
-                        aria-label={`${artist.name}'s ${artist.bookingFormLabel ?? "New Client Form"}`}
-                        href={artist.bookingFormUrl}
+                        aria-label={`${artist.name}'s website`}
+                        href={`https://${artist.website}/`}
                         rel="noopener noreferrer"
                         target="_blank"
                       />
                     }
                     radius="pill"
                     size="lg"
-                    variant="secondary"
+                    variant="outline"
                   >
-                    <span>{artist.bookingFormLabel ?? "New Client Form"}</span>
-                    <ExternalLink data-icon="inline-end" />
+                    <Globe data-icon="inline-start" />
+                    <span>{artist.website}</span>
                   </Button>
                 )}
 
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      aria-label={`Email ${artist.name}`}
-                      href={`mailto:${artist.email}`}
-                    />
-                  }
-                  radius="pill"
-                  size="lg"
-                  variant="outline"
-                >
-                  <Mail data-icon="inline-start" />
-                  <span>{artist.email}</span>
-                </Button>
+                <NewClientForm artist={artist} />
+
+                {emailPrimary ? null : (
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a
+                        aria-label={`Email ${artist.name}`}
+                        href={`mailto:${artist.email}`}
+                      />
+                    }
+                    radius="pill"
+                    size="lg"
+                    variant="outline"
+                  >
+                    <Mail data-icon="inline-start" />
+                    <span>{artist.email}</span>
+                  </Button>
+                )}
               </div>
+
+              {artist.emailBooking === undefined ? null : (
+                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  {artist.emailBooking.instructions}{" "}
+                  <a
+                    className="text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+                    href={artist.emailBooking.detailsUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Booking details
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      <ArtistGallery artistName={artist.name} items={artist.portfolio} />
+      <ArtistGallery
+        artistName={artist.name}
+        items={artist.portfolio}
+        key={artist.slug}
+      />
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         <Separator className="mb-8" />
         <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card/70 p-6 sm:flex-row sm:items-center">
           <div className="flex flex-col gap-1">
-            <h3 className="font-heading text-lg font-medium text-foreground">
+            <h2 className="font-heading text-lg font-medium text-foreground">
               Already booked with {artist.name}?
-            </h3>
+            </h2>
             <p className="text-sm text-muted-foreground">
               Complete the Bloodroot Tattoo Collective digital consent form
               before your session.

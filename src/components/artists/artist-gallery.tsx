@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -13,7 +14,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { PortfolioItem } from "@/data/artists";
-import { cn } from "@/lib/utils";
 
 interface ArtistGalleryProps {
   readonly artistName: string;

@@ -1,17 +1,19 @@
+import { cn } from "cn";
 import type { SVGProps } from "react";
 
 import {
   MAIN_WORDMARK_NODES,
   SUBHEADING_NODES,
-} from "@/components/hero/vine-artwork-data";
+} from "@/components/logo/wordmark-paths";
+import { STUDIO } from "@/data/studio";
 
 export const BloodrootWordmark = ({
   className,
   ...props
 }: SVGProps<SVGSVGElement>) => (
   <svg
-    aria-label="Bloodroot Tattoo Collective"
-    className={className}
+    aria-label={STUDIO.name}
+    className={cn("select-none", className)}
     role="img"
     viewBox="390 880 1280 300"
     xmlns="http://www.w3.org/2000/svg"

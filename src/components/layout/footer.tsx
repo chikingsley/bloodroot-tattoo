@@ -1,6 +1,7 @@
 import { Compass, ExternalLink, MapPin } from "lucide-react";
 
 import { InstagramIcon } from "@/components/icons/instagram-icon";
+import { StudioAddress } from "@/components/layout/studio-address";
 import { BloodrootWordmark } from "@/components/logo/bloodroot-wordmark";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -14,10 +15,7 @@ export const Footer = () => (
       <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
         <div className="flex flex-col gap-4">
           <BloodrootWordmark className="h-9 w-auto self-start text-foreground" />
-          <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">{STUDIO.addressLine1}</p>
-            <p>{STUDIO.addressLine2}</p>
-          </div>
+          <StudioAddress />
           <div className="flex flex-wrap items-center gap-2.5">
             <Button
               nativeButton={false}

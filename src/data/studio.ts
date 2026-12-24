@@ -22,7 +22,8 @@ export const STUDIO: StudioInfo = {
   cityState: "Morgantown, WV",
   consentFormUrl: "https://link.inkedin.tools/widget/form/i9sPtInFOwsmfuBzlDfl",
   googleMapsUrl: "https://maps.app.goo.gl/NYBy2cPXm3PfTi4e8",
-  hoursPolicy: "By appointment only, except for seasonal flash walk-in events.",
+  hoursPolicy:
+    "By appointment only, except during special tattoo flash events.",
   instagramHandle: "@bloodroottattoocollective",
   instagramUrl: "https://www.instagram.com/bloodroottattoocollective/",
   name: "Bloodroot Tattoo Collective",
