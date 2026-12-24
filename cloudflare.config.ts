@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => ({
     },
     compatibilityDate: "2026-12-22",
     compatibilityFlags: ["nodejs_compat"],
-    domains: ["bloodrootwv.peacockery.studio"],
+    domains: ["bloodrootwv.com", "www.bloodrootwv.com"],
     entrypoint,
     env: {
       ASSETS: bindings.assets(),
