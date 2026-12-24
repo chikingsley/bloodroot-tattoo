@@ -14,7 +14,7 @@ const cardVariants = cva(
         accent: "ring-1 ring-primary/45",
         default: "ring-1 ring-border",
         framed:
-          "pt-0 ring-2 ring-primary/75 transition-[box-shadow,border-color] duration-200 hover:ring-primary",
+          "pt-0 ring-2 ring-primary/75 transition-[box-shadow,border-color] duration-200 [--card-spacing:--spacing(4)] hover:ring-primary xl:[--card-spacing:--spacing(5)]",
       },
     },
   }

@@ -8,7 +8,7 @@ import { STUDIO } from "@/data/studio";
 export const BloodrootHero = () => (
   <section
     aria-labelledby="studio-heading"
-    className="hero-glow flex flex-col items-center gap-8 px-4 pt-28 pb-16 text-center sm:gap-10 sm:pt-36 sm:pb-24"
+    className="hero-glow flex flex-col items-center gap-7 px-4 pt-24 pb-12 text-center sm:gap-9 sm:pt-32 sm:pb-16 lg:pb-20"
   >
     <a
       className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/70 px-3.5 py-1.5 text-xs font-medium tracking-widest text-muted-foreground uppercase transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4"

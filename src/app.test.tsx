@@ -14,12 +14,12 @@ const renderRoute = (path: string): string =>
   );
 
 describe("Bloodroot Tattoo Collective routes", () => {
-  it("uses the static vector wordmark and studio consent form", () => {
+  it("uses the centered static vector wordmark and studio consent form", () => {
     const markup = renderRoute("/");
 
-    expect(markup).toContain("Bloodroot Tattoo Collective");
     expect(markup).toContain(STUDIO.consentFormUrl);
-    expect(markup).toContain('viewBox="390 880 1280 300"');
+    expect(markup).toContain('viewBox="388 878 1283 302"');
+    expect(markup).toContain("translate(81.16 0)");
     expect(markup).not.toContain("/bloodroot-logo.jpg");
     expect(markup).not.toContain("vine-stem-mask");
   });

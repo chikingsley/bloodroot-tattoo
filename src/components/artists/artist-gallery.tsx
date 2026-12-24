@@ -22,7 +22,7 @@ interface ArtistGalleryProps {
 
 type FilterTab = "all" | "image" | "video";
 
-const INITIAL_VISIBLE = 9;
+const INITIAL_VISIBLE = 12;
 
 interface GalleryTileProps {
   readonly item: PortfolioItem;
@@ -195,7 +195,7 @@ export const ArtistGallery = ({ artistName, items }: ArtistGalleryProps) => {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
         {displayedItems.map((item, idx) => (
           <GalleryTile
             item={item}
