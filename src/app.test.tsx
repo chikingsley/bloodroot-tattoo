@@ -78,7 +78,7 @@ describe("Bloodroot Tattoo Collective routes", () => {
     (path) => {
       const markup = renderRoute(path);
 
-      expect(markup).toContain("Rocky Love");
+      expect(markup).toContain("Rocky");
       expect(markup).toContain("/artists/rocky/profile.webp");
       expect(markup).toContain(
         "Interested in animals, whimsical imagery, neo-traditional, traditional, ornamental, and blackwork."
@@ -89,12 +89,13 @@ describe("Bloodroot Tattoo Collective routes", () => {
   );
 
   it("renders both Jameson and Rocky galleries", () => {
+    const rockyMarkup = renderRoute("/artist/rocky");
+
     expect(renderRoute("/artist/jameson")).toContain(
       "/artists/jameson/portfolio/tattoo-001.jpg"
     );
-    expect(renderRoute("/artist/rocky")).toContain(
-      "/artists/rocky/portfolio/tattoo-009.jpg"
-    );
+    expect(rockyMarkup).toContain("/artists/rocky/portfolio/tattoo-009.jpg");
+    expect(rockyMarkup).not.toContain("Rocky Love");
   });
 
   it("directs Rocky bookings to email and keeps Instagram for browsing", () => {

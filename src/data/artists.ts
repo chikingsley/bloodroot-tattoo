@@ -115,10 +115,10 @@ export const ARTISTS: readonly Artist[] = [
     },
     instagramHandle: "@rockylovetattoos",
     instagramUrl: "https://www.instagram.com/rockylovetattoos/",
-    name: "Rocky Love",
+    name: "Rocky",
     portfolio: buildPortfolio(
       "rocky",
-      "Rocky Love",
+      "Rocky",
       ROCKY_PHOTOS.length,
       0,
       ROCKY_PHOTOS
