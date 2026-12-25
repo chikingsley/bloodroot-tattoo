@@ -35,6 +35,7 @@ describe("Bloodroot Tattoo Collective routes", () => {
 
     for (const address of addresses) {
       expect(address).toContain(STUDIO.googleMapsUrl);
+      expect(address).toContain("cid=2353006030271681097");
       expect(address).toContain(STUDIO.addressLine2);
       expect(address).toContain("lucide-map-pin");
     }

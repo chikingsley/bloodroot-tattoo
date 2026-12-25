@@ -21,7 +21,7 @@ export const STUDIO: StudioInfo = {
   bookingNote: "Contact your chosen artist directly to inquire and book.",
   cityState: "Morgantown, WV",
   consentFormUrl: "https://link.inkedin.tools/widget/form/i9sPtInFOwsmfuBzlDfl",
-  googleMapsUrl: "https://maps.app.goo.gl/NYBy2cPXm3PfTi4e8",
+  googleMapsUrl: "https://www.google.com/maps?cid=2353006030271681097",
   hoursPolicy:
     "By appointment only, except during special tattoo flash events.",
   instagramHandle: "@bloodroottattoocollective",
