@@ -97,6 +97,43 @@ describe("Worker API", () => {
     await expect(partial.text()).resolves.toBe("2345");
   });
 
+  it("returns an unsynced fallback when studio profile is absent in R2", async () => {
+    const response = await exports.default.fetch(
+      "https://example.test/api/studio"
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toStrictEqual({
+      synced: false,
+      updatedAt: null,
+    });
+  });
+
+  it("serves synced Google Places studio profile from R2", async () => {
+    const payload = {
+      googleMapsUrl: "https://www.google.com/maps?cid=2353006030271681097",
+      latitude: 39.6508887,
+      longitude: -79.9249438,
+      name: "Bloodroot Tattoo Collective",
+      phone: "(304) 241-1234",
+      phoneHref: "tel:+13042411234",
+      placeId: "ChIJ9WUIjdF7NYgRSRKyjISOpyA",
+      updatedAt: "2026-12-25T04:40:00Z",
+    };
+
+    await env.MEDIA.put("studio/profile.json", JSON.stringify(payload), {
+      httpMetadata: { contentType: "application/json" },
+    });
+
+    const response = await exports.default.fetch(
+      "https://example.test/api/studio"
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("application/json");
+    await expect(response.json()).resolves.toStrictEqual(payload);
+  });
+
   it("rejects traversal and missing R2 media keys with 404", async () => {
     const invalid = await exports.default.fetch(
       "https://example.test/media/not-artists/secret.txt"

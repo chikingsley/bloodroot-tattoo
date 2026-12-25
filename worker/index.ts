@@ -1,3 +1,5 @@
+const STUDIO_PROFILE_PATH = "/api/studio";
+const STUDIO_PROFILE_KEY = "studio/profile.json";
 const PORTFOLIO_PREFIX = "/api/portfolio/";
 const MEDIA_PREFIX = "/media/";
 const SLUG_PATTERN = /^[a-z0-9-]+$/u;
@@ -65,6 +67,31 @@ const parseByteRange = (
     length: end - start + 1,
     offset: start,
   };
+};
+
+const handleStudioProfile = async (env: Env): Promise<Response> => {
+  const object = await env.MEDIA.get(STUDIO_PROFILE_KEY);
+
+  if (!object) {
+    return Response.json(
+      { synced: false, updatedAt: null },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=60, s-maxage=300",
+        },
+      }
+    );
+  }
+
+  const headers = new Headers();
+  headers.set("Content-Type", "application/json; charset=utf-8");
+  headers.set(
+    "Cache-Control",
+    "public, max-age=300, s-maxage=600, stale-while-revalidate=3600"
+  );
+  headers.set("ETag", object.httpEtag);
+
+  return new Response(object.body, { headers, status: 200 });
 };
 
 const handlePortfolioManifest = async (
@@ -196,6 +223,14 @@ export default {
 
     if (pathname === "/api/health") {
       return Response.json({ environment: env.ENVIRONMENT, status: "ok" });
+    }
+
+    if (pathname === STUDIO_PROFILE_PATH) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return Response.json({ error: "Method not allowed" }, { status: 405 });
+      }
+
+      return await handleStudioProfile(env);
     }
 
     if (pathname.startsWith(PORTFOLIO_PREFIX)) {

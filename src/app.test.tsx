@@ -3,6 +3,9 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { AppRoutes } from "@/app";
+import { BookingSection } from "@/components/home/booking-section";
+import { Footer } from "@/components/layout/footer";
+import { StudioProfileProvider } from "@/context/studio-profile";
 import { ARTISTS } from "@/data/artists";
 import { STUDIO } from "@/data/studio";
 
@@ -146,6 +149,26 @@ describe("Bloodroot Tattoo Collective routes", () => {
     expect(markup).not.toContain("tel:");
     expect(markup).not.toContain("mailto:undefined");
     expect(visibleText).not.toMatch(/\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/u);
+  });
+
+  it("renders a clickable studio phone link when synced from Google Places", () => {
+    const markup = renderToStaticMarkup(
+      <MemoryRouter initialEntries={["/"]}>
+        <StudioProfileProvider
+          initialProfile={{
+            ...STUDIO,
+            phone: "(304) 241-1234",
+            phoneHref: "tel:+13042411234",
+          }}
+        >
+          <BookingSection />
+          <Footer />
+        </StudioProfileProvider>
+      </MemoryRouter>
+    );
+
+    expect(markup).toContain('href="tel:+13042411234"');
+    expect(markup).toContain("(304) 241-1234");
   });
 
   it("renders the 404 page for unknown artist slugs", () => {
