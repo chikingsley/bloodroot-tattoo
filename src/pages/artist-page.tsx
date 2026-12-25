@@ -1,4 +1,5 @@
 import { ArrowLeft, FileCheck2, Globe, Mail } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { ArtistGallery } from "@/components/artists/artist-gallery";
@@ -7,12 +8,61 @@ import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getArtistBySlug } from "@/data/artists";
+import type { PortfolioItem } from "@/data/artists";
 import { STUDIO } from "@/data/studio";
+import {
+  fetchSyncedPortfolio,
+  mergePortfolioItems,
+} from "@/lib/portfolio-feed";
 import { NotFoundPage } from "@/pages/not-found-page";
 
 export const ArtistPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const artist = getArtistBySlug(slug);
+
+  const [syncedFeed, setSyncedFeed] = useState<{
+    readonly items: readonly PortfolioItem[];
+    readonly slug: string;
+  }>({ items: [], slug: "" });
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    if (artist) {
+      const artistSlug = artist.slug;
+
+      const load = async (): Promise<void> => {
+        try {
+          const items = await fetchSyncedPortfolio(
+            artistSlug,
+            controller.signal
+          );
+
+          if (!controller.signal.aborted && items.length > 0) {
+            setSyncedFeed({ items, slug: artistSlug });
+          }
+        } catch {
+          // Keep bundled portfolio intact if the live feed request fails or aborts.
+        }
+      };
+
+      void load();
+    }
+
+    return () => {
+      controller.abort();
+    };
+  }, [artist]);
+
+  const portfolioItems = useMemo(() => {
+    if (!artist) {
+      return [];
+    }
+
+    const syncedItems = syncedFeed.slug === artist.slug ? syncedFeed.items : [];
+
+    return mergePortfolioItems(syncedItems, artist.portfolio);
+  }, [artist, syncedFeed]);
 
   if (!artist) {
     return <NotFoundPage />;
@@ -171,7 +221,7 @@ export const ArtistPage = () => {
 
       <ArtistGallery
         artistName={artist.name}
-        items={artist.portfolio}
+        items={portfolioItems}
         key={artist.slug}
       />
 

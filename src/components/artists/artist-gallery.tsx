@@ -1,7 +1,8 @@
 import { cn } from "cn";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -272,26 +273,55 @@ export const ArtistGallery = ({ artistName, items }: ArtistGalleryProps) => {
             </div>
           )}
 
-          {filteredItems.length > 1 ? (
-            <div className="flex items-center justify-between gap-3">
-              <Button
-                onClick={handlePrev}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                <ChevronLeft data-icon="inline-start" />
-                <span>Previous</span>
-              </Button>
-              <Button
-                onClick={handleNext}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                <span>Next</span>
-                <ChevronRight data-icon="inline-end" />
-              </Button>
+          {filteredItems.length > 1 || activeItem?.permalink !== undefined ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {filteredItems.length > 1 ? (
+                <Button
+                  onClick={handlePrev}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <ChevronLeft data-icon="inline-start" />
+                  <span>Previous</span>
+                </Button>
+              ) : (
+                <span />
+              )}
+
+              {activeItem?.permalink === undefined ? null : (
+                <Button
+                  nativeButton={false}
+                  render={
+                    <a
+                      aria-label="View this tattoo on Instagram"
+                      href={activeItem.permalink}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    />
+                  }
+                  size="sm"
+                  variant="ghost"
+                >
+                  <InstagramIcon data-icon="inline-start" />
+                  <span>View on Instagram</span>
+                  <ExternalLink data-icon="inline-end" />
+                </Button>
+              )}
+
+              {filteredItems.length > 1 ? (
+                <Button
+                  onClick={handleNext}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <span>Next</span>
+                  <ChevronRight data-icon="inline-end" />
+                </Button>
+              ) : (
+                <span />
+              )}
             </div>
           ) : null}
         </DialogContent>

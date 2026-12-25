@@ -4,6 +4,8 @@ export interface PortfolioItem {
   readonly poster?: string;
   readonly type: "image" | "video";
   readonly alt: string;
+  readonly permalink?: string;
+  readonly source?: "curated" | "instagram";
 }
 
 export interface EmailBookingInfo {
